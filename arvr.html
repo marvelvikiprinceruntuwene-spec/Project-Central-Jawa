@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misteri Gerbang Candi Borobudur · Eksplorasi Virtual Reality | Lelana Jateng</title>
+  <meta name="description"
+    content="Babak penjelajahan interaktif 3D dan Virtual Reality di lorong Candi Borobudur malam hari. Temukan tiga kunci kuno pusaka dan buka Gerbang Keabadian." />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --sc-andesite: #100B07;
+      --sc-teak-deep: #1A110A;
+      --sc-teak-warm: #26180F;
+      --sc-wood-carved: #382215;
+      --sc-brass-prada: #C5A572;
+      --sc-bronze-patina: #8C6D46;
+      --sc-mori-ivory: #FAF7F2;
+      --sc-sand-tan: #E5D8BE;
+    }
+
+    body {
+      background-color: var(--sc-andesite);
+      color: var(--sc-mori-ivory);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Atmospheric Photographic Backdrop (Hero Section Only) */
+    .arvr-hero-backdrop {
+      background-image:
+        linear-gradient(180deg, rgba(10, 6, 4, 0.80) 0%, rgba(10, 6, 4, 0.92) 85%, #0A0604 100%),
+        url('assets/articles/borobudur-relief.jpg');
+      background-size: cover;
+      background-position: center 40%;
+      background-repeat: no-repeat;
+    }
+
+    /* Frame Ukir Kayu Jati & Andesite */
+    .stone-card {
+      background-color: #17100B;
+      border: 1px solid rgba(140, 109, 70, 0.32);
+      border-radius: 14px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-[#C5A572] selection:text-black">
+
+  <!-- ==================== UNIFIED TOP STICKY NAVBAR (MATCHING INDEX.HTML) ==================== -->
+  <header id="main-navbar"
+    class="sticky top-0 z-50 w-full transition-all duration-300 backdrop-blur-md bg-black/60 border-b border-white/10">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-3.5 flex items-center justify-between relative">
+
+      <!-- Brand Logo & Name -->
+      <div class="flex items-center gap-3">
+        <a href="index.html#beranda" class="flex items-center gap-3 group">
+          <img src="assets/image-removebg-preview.png" alt="Lelana Jateng Logo"
+            class="h-9 md:h-10 w-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]"
+            onerror="this.src='https://placehold.co/160x50/transparent/white?text=Lelana+Jateng'" />
+          <span
+            class="text-base sm:text-lg md:text-xl font-bold tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+            Lelana Jateng
+          </span>
+        </a>
+      </div>
+
+      <!-- Navigation Links (Centered, Identical to index.html, No Underline Line) -->
+      <nav
+        class="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium text-white/80 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+        aria-label="Navigasi Utama">
+        <a href="index.html#beranda" class="text-white/75 hover:text-white transition-colors py-1">
+          Beranda
+        </a>
+        <a href="index.html#destinasi" class="text-white/75 hover:text-white transition-colors py-1">
+          Destinasi
+        </a>
+        <a href="studio-canting.html" class="text-white/75 hover:text-white transition-colors py-1">
+          Studio Canting
+        </a>
+        <a href="arvr.html" class="text-white hover:text-white transition-colors py-1 font-semibold">
+          AR/VR
+        </a>
+        <a href="history.html" class="text-white/75 hover:text-white transition-colors py-1">
+          History
+        </a>
+      </nav>
+
+      <!-- Right Action Items (Matches index.html exactly) -->
+      <div class="flex items-center gap-3">
+        <!-- Mobile hamburger toggle button -->
+        <button id="mobile-nav-toggle" class="md:hidden p-1.5 text-white/90 hover:text-white focus:outline-none"
+          aria-label="Buka Menu Navigasi">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-nav-dropdown"
+      class="hidden md:hidden px-6 pb-4 pt-2 border-t border-white/10 bg-black/95 backdrop-blur-lg space-y-2">
+      <a href="index.html#beranda"
+        class="block py-2 text-sm text-white font-medium hover:text-amber-300 transition-colors">Beranda</a>
+      <a href="index.html#destinasi"
+        class="block py-2 text-sm text-white/80 hover:text-amber-300 transition-colors">Destinasi</a>
+      <a href="studio-canting.html"
+        class="block py-2 text-sm text-white font-semibold hover:text-[#e5d8be] transition-colors">Studio Canting</a>
+      <a href="arvr.html"
+        class="block py-2 text-sm text-white font-semibold hover:text-amber-300 transition-colors">AR/VR</a>
+      <a href="history.html" class="block py-2 text-sm text-white/80 hover:text-amber-300 transition-colors">History</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO: KISAH & PELUNCUR GAME UTAMA ==================== -->
+  <section class="arvr-hero-backdrop w-full min-h-[calc(100vh-70px)] flex flex-col justify-between py-10 lg:py-14">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 w-full flex-1 flex flex-col justify-center">
+
+      <!-- Kolom Konten Utama Hero (Cinematic Editorial, Open & Breathable) -->
+      <div class="max-w-2xl py-6 space-y-6">
+
+        <!-- Kicker Kuratorial Alami (Bukan Capsule Badge AI) -->
+        <div class="flex items-center gap-2 text-xs font-serif text-[#C5A572] tracking-wider">
+          <span>Khazanah Virtual Reality</span>
+          <span class="text-[#8C6D46]/60">/</span>
+          <span class="text-[#E5D8BE]/75">Eksplorasi Malam Borobudur</span>
+        </div>
+
+        <!-- Headline Utama -->
+        <h1
+          class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.08] drop-shadow-[0_2px_16px_rgba(0,0,0,0.85)]">
+          Misteri Gerbang <br />
+          <span class="text-[#C5A572] font-normal italic">Candi Borobudur</span>
+        </h1>
+
+        <!-- Narasi Prolog (Rata Kiri, Tipografi Bersih & Elegan) -->
+        <div class="space-y-3">
+          <p class="text-base sm:text-lg text-[#FAF7F2]/90 font-serif leading-relaxed drop-shadow">
+            Malam merayap di atas pelataran batu andesit Candi Borobudur. Di bawah hening kabut Pegunungan Menoreh,
+            gerbang timur terkunci rapat oleh tiga pasak kuno (Kuningan, Besi, dan Perunggu).
+          </p>
+          <p class="text-xs sm:text-sm text-[#E5D8BE]/75 leading-relaxed font-light max-w-xl">
+            Berbekal lentera temaram dan detak jantung yang berpacu di kesunyian koridor stupa,
+            telusuri lorong relief abad ke-8, temukan ketiga kunci pusaka yang tersembunyi, dan hindari bayangan Buto
+            Abang yang mengintai dari kegelapan teras relief.
+          </p>
+        </div>
+
+        <!-- Tombol Aksi (Taktil, Bersih, Tanpa Glow Slop) -->
+        <div class="pt-2 space-y-3">
+          <div class="flex flex-wrap items-center gap-3.5">
+            <!-- Tombol Utama: Unduh Aplikasi Game -->
+            <button id="btnMainLaunch" type="button" onclick="window.openDownloadModal(event)"
+              class="inline-flex items-center gap-3 px-6 py-3.5 rounded-lg bg-[#382215] hover:bg-[#4E311D] text-[#FAF7F2] font-semibold text-sm border border-[#C5A572]/40 hover:border-[#C5A572] shadow-[0_8px_24px_rgba(0,0,0,0.7)] transition-all active:scale-[0.98] cursor-pointer group">
+              <svg class="w-4 h-4 text-[#C5A572] group-hover:translate-y-0.5 transition-transform" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Unduh Game untuk Laptop (Windows .exe)</span>
+            </button>
+
+            <!-- Tombol Audio Ambience Kabut Malam -->
+            <button id="btnToggleAmbience" type="button"
+              class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-lg bg-black/60 hover:bg-black/80 text-xs font-medium text-[#E5D8BE] border border-white/20 backdrop-blur-md transition-all cursor-pointer">
+              <svg id="iconAudio" class="w-4 h-4 text-[#C5A572]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              </svg>
+              <span id="ambienceLabel">Dengarkan Ambience Malam</span>
+            </button>
+            <audio id="ambientAudio" loop preload="none" src="audio/horror_ambient.mp3"></audio>
+          </div>
+
+          <p class="text-[11.5px] text-[#E5D8BE]/65 font-mono">
+            Tersedia untuk Komputer / Laptop Windows (.exe)
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 3. PANDUAN KENDALI & NAVIGASI (WARNA SOLID - BUKAN GAMBAR) ==================== -->
+  <section id="panduan-kendali" class="w-full bg-[#0A0604] py-16 sm:py-20">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#8C6D46]/20 pb-4">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-white">
+              Panduan Kendali dan Navigasi Permainan
+            </h2>
+            <p class="text-xs text-[#E5D8BE]/70 font-light mt-1">
+              Dapat dimainkan di perangkat komputer (PC Desktop) maupun kacamata Virtual Reality (Oculus Quest
+              2/3).
+            </p>
+          </div>
+          <span class="text-xs font-mono text-[#C5A572]">Standar OpenXR &amp; Windows</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs pt-4">
+
+          <!-- Kolom PC Keyboard & Mouse -->
+          <div class="space-y-3">
+            <span class="font-serif font-bold text-sm text-[#C5A572] block border-b border-[#8C6D46]/20 pb-2">
+              Mode Keyboard &amp; Mouse (Desktop Windows)
+            </span>
+
+            <div class="space-y-2 text-[#E5D8BE]/85">
+              <div class="flex items-center justify-between py-1.5 border-b border-white/5">
+                <span>Berjalan Maju, Mundur, Samping</span>
+                <span
+                  class="font-mono font-bold text-white bg-[#1A110A] px-2.5 py-0.5 rounded border border-[#8C6D46]/40">W,
+                  A, S, D</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 border-b border-white/5">
+                <span>Berlari Cepat (Mengonsumsi Stamina)</span>
+                <span
+                  class="font-mono font-bold text-white bg-[#1A110A] px-2.5 py-0.5 rounded border border-[#8C6D46]/40">Shift
+                  Kiri</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 border-b border-white/5">
+                <span>Interaksi / Ambil Kunci / Buka Gembok</span>
+                <span
+                  class="font-mono font-bold text-white bg-[#1A110A] px-2.5 py-0.5 rounded border border-[#8C6D46]/40">Tombol
+                  E / Klik Kiri</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 border-b border-white/5">
+                <span>Nyalakan / Matikan Lentera Senter</span>
+                <span
+                  class="font-mono font-bold text-white bg-[#1A110A] px-2.5 py-0.5 rounded border border-[#8C6D46]/40">Tombol
+                  F</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5">
+                <span>Jeda Permainan / Pengaturan</span>
+                <span
+                  class="font-mono font-bold text-white bg-[#1A110A] px-2.5 py-0.5 rounded border border-[#8C6D46]/40">Esc</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Oculus VR Touch -->
+          <div class="space-y-3">
+            <span class="font-serif font-bold text-sm text-[#C5A572] block border-b border-[#8C6D46]/20 pb-2">
+              Mode Kacamata Virtual Reality (Oculus Quest 2 / 3)
+            </span>
+
+            <div class="space-y-2 text-[#E5D8BE]/85">
+              <div class="flex items-center justify-between py-1.5 border-b border-white/5">
+                <span>Pergerakan Bebas (Smooth Locomotion)</span>
+                <span class="font-mono text-white bg-[#1A110A] px-2.5 py-0.5 rounded border border-[#8C6D46]/40">Analog
+                  Kiri</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 border-b border-white/5">
+                <span>Putar Pandangan (Snap Turn 45°)</span>
+                <span class="font-mono text-white bg-[#1A110A] px-2.5 py-0.5 rounded border border-[#8C6D46]/40">Analog
+                  Kanan</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 border-b border-white/5">
+                <span>Genggam Kunci &amp; Putar Gembok</span>
+                <span class="font-mono text-white bg-[#1A110A] px-2.5 py-0.5 rounded border border-[#8C6D46]/40">Grip
+                  / Trigger</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 border-b border-white/5">
+                <span>Deteksi Pandangan Mata Merah</span>
+                <span class="font-mono text-white bg-[#1A110A] px-2.5 py-0.5 rounded border border-[#8C6D46]/40">Head
+                  Tracking 6DoF</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5">
+                <span>Menu Lingkungan / Kalibrasi</span>
+                <span class="font-mono text-white bg-[#1A110A] px-2.5 py-0.5 rounded border border-[#8C6D46]/40">Oculus
+                  Home Button</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 4. FOOTER ==================== -->
+  <footer class="mt-auto bg-[#070402] py-6 text-center text-xs text-[#E5D8BE]/60 border-t border-[#8C6D46]/15">
+    <div class="max-w-6xl mx-auto px-5 flex items-center justify-center">
+      <span>&copy; 2026 Lelana Jateng &bull; Warisan Budaya Adiluhung &amp; Pengalaman Horor VR Candi
+        Borobudur</span>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/game-launcher.js"></script>
+  <script>
+      // Audio Ambience Controller
+      (function () {
+        const btn = document.getElementById('btnToggleAmbience');
+        const audio = document.getElementById('ambientAudio');
+        const label = document.getElementById('ambienceLabel');
+
+        if (!btn || !audio) return;
+
+        btn.addEventListener('click', () => {
+          if (audio.paused) {
+            audio.volume = 0.5;
+            audio.play().then(() => {
+              label.textContent = 'Jeda Suara Ambience';
+              btn.classList.add('border-[#C5A572]', 'bg-[#2E1E12]');
+            }).catch(err => {
+              console.warn('Autoplay terhalang oleh izin browser:', err);
+            });
+          } else {
+            audio.pause();
+            label.textContent = 'Dengarkan Ambience Malam';
+            btn.classList.remove('border-[#C5A572]', 'bg-[#2E1E12]');
+          }
+        });
+      })();
+
+    // Mobile Navigation Dropdown Toggle
+    (function () {
+      const mobileToggle = document.getElementById('mobile-nav-toggle');
+      const mobileDropdown = document.getElementById('mobile-nav-dropdown');
+      if (mobileToggle && mobileDropdown) {
+        mobileToggle.addEventListener('click', () => {
+          mobileDropdown.classList.toggle('hidden');
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>
