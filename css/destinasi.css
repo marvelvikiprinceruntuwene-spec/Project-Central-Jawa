@@ -1,18 +1,18 @@
 :root {
-  /* Lelana Jateng Heritage Palette */
-  --paper: #F6F0E5;
-  --paper-soft: #E9DDC8;
-  --ink: #49382D;
-  --ink-soft: rgba(73, 56, 45, 0.68);
-  --ink-faint: rgba(73, 56, 45, 0.45);
-  --hairline: rgba(73, 56, 45, 0.16);
-  --earth: #B66F50;
-  --forest: #344B3D;
-  --forest-soft: rgba(52, 75, 61, 0.12);
-  --forest-hover: rgba(52, 75, 61, 0.22);
-  --gold: #B89A62;
-  --gold-soft: rgba(184, 154, 98, 0.20);
-  --main-text: #2B2721;
+  /* Lelana Jateng Heritage Palette — Opsi 1: Sogan Keraton + Emas Perunggu */
+  --paper: #0E0906;
+  --paper-soft: #160E08;
+  --ink: #FAF7F2;
+  --ink-soft: rgba(229, 216, 190, 0.78);
+  --ink-faint: rgba(229, 216, 190, 0.50);
+  --hairline: rgba(197, 165, 114, 0.22);
+  --earth: #C5A572;
+  --forest: #4E311D;
+  --forest-soft: rgba(78, 49, 29, 0.35);
+  --forest-hover: rgba(96, 60, 36, 0.55);
+  --gold: #C5A572;
+  --gold-soft: rgba(197, 165, 114, 0.22);
+  --main-text: #FAF7F2;
   --display: 'Instrument Serif', Georgia, serif;
   --font: 'Newsreader', Georgia, serif;
   --sans: 'Plus Jakarta Sans', sans-serif;
@@ -73,7 +73,7 @@ body.destinasi-standalone .wash {
   z-index: 0;
   pointer-events: none;
   background: url('../assets/sketchbook/bg-wash.jpg') center top / cover no-repeat;
-  opacity: .88;
+  opacity: .22;
 }
 
 .destinasi-section .wash:after,
@@ -81,7 +81,7 @@ body.destinasi-standalone .wash:after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(246, 240, 229, .25) 0%, rgba(246, 240, 229, .70) 55%, var(--paper) 88%);
+  background: linear-gradient(180deg, rgba(14, 9, 6, .75) 0%, rgba(14, 9, 6, .88) 55%, var(--paper) 92%);
 }
 
 .destinasi-section .rule {
@@ -123,7 +123,7 @@ body.destinasi-standalone .wash:after {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(246, 240, 229, .96), rgba(246, 240, 229, .75) 50%, rgba(246, 240, 229, 0));
+  background: linear-gradient(180deg, rgba(22, 14, 8, .96), rgba(22, 14, 8, .75) 50%, rgba(22, 14, 8, 0));
   -webkit-backdrop-filter: blur(12px) saturate(.95);
   backdrop-filter: blur(12px) saturate(.95);
   -webkit-mask-image: linear-gradient(180deg, #000 46%, transparent);
@@ -212,10 +212,10 @@ body.destinasi-standalone .wash:after {
   letter-spacing: 0.03em;
   color: #FFFFFF !important;
   background: var(--forest);
-  border: 1px solid rgba(52, 75, 61, 0.5);
+  border: 1px solid rgba(197, 165, 114, 0.5);
   border-radius: 999px;
   transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
-  box-shadow: 0 2px 8px rgba(52, 75, 61, 0.28);
+  box-shadow: 0 2px 8px rgba(197, 165, 114, 0.28);
   text-decoration: none;
   cursor: pointer;
 }
@@ -224,10 +224,10 @@ body.destinasi-standalone .wash:after {
 .top nav a.btn-nav-cta:hover,
 .btn-nav-login:hover,
 .btn-nav-cta:hover {
-  background: #25362B;
+  background: #603C24;
   color: #FFFFFF !important;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(52, 75, 61, 0.38);
+  box-shadow: 0 4px 12px rgba(197, 165, 114, 0.38);
 }
 
 .top nav a.btn-nav-login span,
@@ -246,7 +246,7 @@ body.destinasi-standalone .wash:after {
   height: 36px;
   border: 1px solid var(--hairline);
   border-radius: 50%;
-  background: rgba(246, 240, 229, 0.8);
+  background: rgba(22, 14, 8, 0.8);
   color: var(--ink);
   cursor: pointer;
 }
@@ -872,7 +872,7 @@ body.destinasi-standalone .wash:after {
   border: 1px solid var(--hairline);
   border-radius: 999px;
   padding: 5px 8px;
-  background: rgba(246, 240, 229, .75);
+  background: rgba(22, 14, 8, .75);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   box-shadow: 0 2px 8px rgba(73, 56, 45, 0.08);
@@ -1112,15 +1112,15 @@ body.destinasi-standalone .wash:after {
   font-weight: 600;
   font-family: var(--sans);
   background: var(--forest-soft);
-  color: var(--forest);
-  border: 1px solid rgba(52, 75, 61, 0.22);
+  color: white
+  border: 1px solid rgba(197, 165, 114, 0.22);
   letter-spacing: .02em;
 }
 
 .bio-link {
   color: var(--forest);
   text-decoration: underline;
-  text-decoration-color: rgba(52, 75, 61, 0.35);
+  text-decoration-color: rgba(197, 165, 114, 0.35);
   text-underline-offset: 3px;
   transition: text-decoration-color .2s ease;
 }
@@ -1195,7 +1195,7 @@ body.destinasi-standalone .wash:after {
   float: left;
   width: clamp(140px, 15vw, 175px);
   margin: 4px 22px 14px 0;
-  background: #FAF6EF;
+  background: #160E08;
   padding: 5px;
   border: 1px solid rgba(73, 56, 45, 0.20);
   box-shadow: 0 3px 10px rgba(73, 56, 45, 0.08);

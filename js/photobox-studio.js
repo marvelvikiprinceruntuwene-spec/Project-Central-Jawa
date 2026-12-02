@@ -714,9 +714,9 @@
         personCtx.clearRect(0, 0, w, h);
         personCtx.save();
         if (mirror) { personCtx.translate(w, 0); personCtx.scale(-1, 1); }
-        personCtx.drawImage(state.lastSegMask, 0, 0, w, h);
+        drawCoverImage(personCtx, state.lastSegMask, w, h, false);
         personCtx.globalCompositeOperation = 'source-in';
-        personCtx.drawImage(source, 0, 0, w, h);
+        drawCoverImage(personCtx, source, w, h, false);
         personCtx.restore();
         ctx.drawImage(personCanvas, 0, 0, w, h);
       } else {
@@ -1325,7 +1325,7 @@
       await new Promise((resolve, reject) => {
         const im = new Image();
         im.crossOrigin = 'anonymous';
-        im.onload = () => { rCtx.drawImage(im, 0, 0, 480, 640); resolve(); };
+        im.onload = () => { drawCoverImage(rCtx, im, 480, 640, false); resolve(); };
         im.onerror = reject;
         im.src = outUrl;
       });

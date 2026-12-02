@@ -5,8 +5,8 @@
    ===================================================================== */
 
 :root {
-  --hist-bg: #07080a;
-  --hist-bg-elevated: #0f1217;
+  --hist-bg: #0E0906;
+  --hist-bg-elevated: #160E08;
   --hist-surface: rgba(255, 255, 255, 0.035);
   --hist-surface-hover: rgba(255, 255, 255, 0.07);
   --hist-border: rgba(255, 255, 255, 0.09);
@@ -14,8 +14,8 @@
   --hist-text-primary: #f5f2ea;
   --hist-text-secondary: #beb8ab;
   --hist-text-muted: #7e786e;
-  --hist-accent-crimson: #c92a2a;
-  --hist-accent-crimson-glow: rgba(201, 42, 42, 0.35);
+  --hist-accent-crimson: #4E311D;
+  --hist-accent-crimson-glow: rgba(78, 49, 29, 0.35);
   --hist-font-display: 'Instrument Serif', Georgia, serif;
   --hist-font-serif: 'Newsreader', Georgia, serif;
   --hist-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -29,7 +29,7 @@
   max-width: 100vw;
   background-color: var(--hist-bg);
   background-image:
-    radial-gradient(ellipse 60% 40% at 50% 35%, rgba(201, 42, 42, 0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 35%, rgba(78, 49, 29, 0.04) 0%, transparent 70%),
     radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.02) 0%, transparent 60%);
   color: var(--hist-text-primary);
   font-family: var(--hist-font-sans);
@@ -146,9 +146,9 @@
   font-size: clamp(11px, 2.8vw, 12px);
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: #fca5a5;
-  background: rgba(201, 42, 42, 0.12);
-  border: 1px solid rgba(201, 42, 42, 0.25);
+  color: #C5A572;
+  background: rgba(78, 49, 29, 0.12);
+  border: 1px solid rgba(78, 49, 29, 0.25);
   padding: 5px 12px;
   border-radius: 4px;
   width: fit-content;
@@ -197,7 +197,7 @@
 }
 
 .history-card-hint-text:hover {
-  color: #fca5a5;
+  color: #C5A572;
 }
 
 .history-hint-pulse {
@@ -331,7 +331,7 @@
 }
 
 .history-era-item.is-active .history-era-years {
-  color: #fca5a5;
+  color: #C5A572;
 }
 
 .history-era-item.is-active .history-era-line {
@@ -424,7 +424,7 @@
   border-radius: 3px;
   overflow: hidden;
   flex-shrink: 0;
-  background: #111419;
+  background: #160E08;
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -493,7 +493,7 @@
   pointer-events: none;
   transition: opacity 0.25s ease;
   scrollbar-width: thin;
-  scrollbar-color: #c92a2a rgba(255, 255, 255, 0.12);
+  scrollbar-color: #4E311D rgba(255, 255, 255, 0.12);
 }
 
 .history-modal-backdrop::-webkit-scrollbar {
@@ -505,7 +505,7 @@
 }
 
 .history-modal-backdrop::-webkit-scrollbar-thumb {
-  background: #c92a2a;
+  background: #4E311D;
   border-radius: 5px;
 }
 
@@ -534,7 +534,7 @@
   transform: translateY(20px);
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   scrollbar-width: thin;
-  scrollbar-color: #c92a2a rgba(255, 255, 255, 0.12);
+  scrollbar-color: #4E311D rgba(255, 255, 255, 0.12);
 }
 
 .history-modal-content::-webkit-scrollbar {
@@ -547,7 +547,7 @@
 }
 
 .history-modal-content::-webkit-scrollbar-thumb {
-  background: #c92a2a;
+  background: #4E311D;
   border-radius: 4px;
 }
 
@@ -561,7 +561,7 @@
   padding: 0;
   display: block;
   overflow: visible !important;
-  background: #080a0f;
+  background: #0E0906;
   border-color: rgba(255, 255, 255, 0.16);
   box-shadow: 0 25px 80px rgba(0, 0, 0, 0.98), 0 0 1px rgba(255, 255, 255, 0.2);
 }
@@ -589,7 +589,7 @@
   left: 0;
   height: 3px;
   width: 0%;
-  background: #c92a2a;
+  background: #4E311D;
   box-shadow: none;
   transition: width 0.08s ease-out;
 }
@@ -606,7 +606,7 @@
 }
 
 .history-reader-badge .badge-tag {
-  color: #fca5a5;
+  color: #C5A572;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -675,9 +675,9 @@
 }
 
 .history-tool-close {
-  background: rgba(201, 42, 42, 0.15);
-  border-color: rgba(201, 42, 42, 0.35);
-  color: #fca5a5;
+  background: rgba(78, 49, 29, 0.15);
+  border-color: rgba(78, 49, 29, 0.35);
+  color: #C5A572;
 }
 
 .history-tool-close:hover {
@@ -733,7 +733,7 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #fca5a5;
+  color: #C5A572;
   margin: 0 0 12px 0;
   display: flex;
   align-items: center;
@@ -772,7 +772,7 @@
 
 .history-toc-num {
   font-family: var(--hist-font-display);
-  color: #fca5a5;
+  color: #C5A572;
   font-size: 14px;
   line-height: 1;
 }
@@ -856,10 +856,10 @@
   gap: 8px;
   width: 100%;
   padding: 10px 14px;
-  background: rgba(201, 42, 42, 0.12);
-  border: 1px solid rgba(201, 42, 42, 0.35);
+  background: rgba(78, 49, 29, 0.12);
+  border: 1px solid rgba(78, 49, 29, 0.35);
   border-radius: 4px;
-  color: #fca5a5;
+  color: #C5A572;
   font-family: var(--hist-font-sans);
   font-size: 11.5px;
   font-weight: 600;
@@ -891,7 +891,7 @@
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #fca5a5;
+  color: #C5A572;
   margin: 0 0 10px 0;
   display: flex;
   align-items: center;
@@ -954,7 +954,7 @@
   border: 1px solid var(--hist-border);
   margin-bottom: 30px;
   position: relative;
-  background: #111419;
+  background: #160E08;
 }
 
 .history-article-hero-img {
@@ -1016,7 +1016,7 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #fca5a5;
+  color: #C5A572;
   margin: 0 0 6px 0;
   display: flex;
   align-items: center;
@@ -1046,7 +1046,7 @@
   border-radius: 6px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  background: #111419;
+  background: #160E08;
 }
 
 .history-chapter-figure-img {
@@ -1069,8 +1069,8 @@
 /* Callout Box */
 .history-callout-card {
   margin: 28px 0;
-  background: linear-gradient(135deg, rgba(201, 42, 42, 0.08) 0%, rgba(245, 158, 11, 0.05) 100%);
-  border: 1px solid rgba(201, 42, 42, 0.3);
+  background: linear-gradient(135deg, rgba(78, 49, 29, 0.08) 0%, rgba(245, 158, 11, 0.05) 100%);
+  border: 1px solid rgba(78, 49, 29, 0.3);
   border-left: 4px solid var(--hist-accent-crimson);
   border-radius: 4px;
   padding: 20px 24px;
@@ -1089,7 +1089,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #fca5a5;
+  color: #C5A572;
   margin: 0;
 }
 
@@ -1140,9 +1140,9 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #080a0f;
+  background: #0E0906;
   border: 2px solid var(--hist-accent-crimson);
-  box-shadow: 0 0 8px rgba(201, 42, 42, 0.7);
+  box-shadow: 0 0 8px rgba(78, 49, 29, 0.7);
 }
 
 .history-milestone-year {
@@ -1150,7 +1150,7 @@
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #fca5a5;
+  color: #C5A572;
   margin-bottom: 2px;
 }
 
@@ -1173,7 +1173,7 @@
 /* Editorial Pull-Quote */
 .history-article-quote {
   position: relative;
-  background: rgba(201, 42, 42, 0.06);
+  background: rgba(78, 49, 29, 0.06);
   border-left: 3px solid var(--hist-accent-crimson);
   padding: 24px 30px;
   margin: 36px 0;
@@ -1196,7 +1196,7 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #fca5a5;
+  color: #C5A572;
   display: block;
 }
 
@@ -1258,7 +1258,7 @@
 .history-figure-role {
   font-family: var(--hist-font-sans);
   font-size: 11px;
-  color: #fca5a5;
+  color: #C5A572;
   font-weight: 600;
   line-height: 1.25;
 }
@@ -1274,8 +1274,8 @@
 /* Next Article Switcher Banner */
 .history-next-article-card {
   margin: 40px 0 20px 0;
-  background: linear-gradient(135deg, rgba(201, 42, 42, 0.12) 0%, rgba(17, 20, 26, 0.85) 100%);
-  border: 1px solid rgba(201, 42, 42, 0.35);
+  background: linear-gradient(135deg, rgba(78, 49, 29, 0.12) 0%, rgba(17, 20, 26, 0.85) 100%);
+  border: 1px solid rgba(78, 49, 29, 0.35);
   border-radius: 6px;
   padding: 24px 28px;
   display: flex;
@@ -1291,7 +1291,7 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #fca5a5;
+  color: #C5A572;
   margin: 0 0 6px 0;
 }
 
@@ -1322,7 +1322,7 @@
 }
 
 .history-next-btn:hover {
-  background: #b02525;
+  background: #4E311D;
   transform: translateX(4px);
 }
 
@@ -1365,7 +1365,7 @@
 }
 
 .history-article-btn-primary:hover {
-  background: #b02525;
+  background: #4E311D;
 }
 
 .history-article-btn-secondary {
@@ -1414,7 +1414,7 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #fca5a5;
+  color: #C5A572;
   margin: 0 0 8px 0;
 }
 
@@ -1459,7 +1459,7 @@
 
 .history-timeline-track {
   margin-top: 24px;
-  border-left: 2px solid rgba(201, 42, 42, 0.4);
+  border-left: 2px solid rgba(78, 49, 29, 0.4);
   padding-left: 20px;
   display: flex;
   flex-direction: column;
@@ -1486,7 +1486,7 @@
   font-family: var(--hist-font-sans);
   font-size: 12px;
   font-weight: 700;
-  color: #fca5a5;
+  color: #C5A572;
   letter-spacing: 0.06em;
   margin-bottom: 4px;
 }
@@ -2182,7 +2182,7 @@
             .history-article-callout {
               background: #f7f7f7 !important;
               border: 1px solid #d0d0d0 !important;
-              border-left: 4px solid #c92a2a !important;
+              border-left: 4px solid #4E311D !important;
               padding: 10px 14px !important;
               margin: 14px 0 !important;
               page-break-inside: avoid !important;
@@ -2198,7 +2198,7 @@
               }
 
               .history-callout-header svg {
-                color: #c92a2a !important;
+                color: #4E311D !important;
                 flex-shrink: 0 !important;
               }
 
@@ -2220,7 +2220,7 @@
               /* Chronological Timeline Section */
               .history-article-timeline {
                 margin-top: 10px !important;
-                border-left: 2px solid #c92a2a !important;
+                border-left: 2px solid #4E311D !important;
                 padding-left: 14px !important;
               }
 
@@ -2231,7 +2231,7 @@
               }
 
               .history-art-timeline-year {
-                color: #c92a2a !important;
+                color: #4E311D !important;
                 font-weight: 700 !important;
                 font-size: 9pt !important;
               }
@@ -2319,7 +2319,7 @@
               /* Epilogue */
               #art-epilogue-sec {
                 background: #f9f9f9 !important;
-                border-left: 3px solid #c92a2a !important;
+                border-left: 3px solid #4E311D !important;
                 padding: 12px 16px !important;
                 margin-top: 16px !important;
                 page-break-inside: avoid !important;

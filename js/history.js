@@ -1817,7 +1817,7 @@
               <div class="history-article-kicker-row">
                 <span class="history-article-meta-badge">${cat.categoryType}</span>
                 <span class="history-article-meta-badge">Kartu ${card.num} · ${card.title}</span>
-                <span class="history-article-meta-badge" style="color: #fca5a5;">Dokumen Monograf Super Lengkap 2026</span>
+                <span class="history-article-meta-badge" style="color: #C5A572;">Dokumen Monograf Super Lengkap 2026</span>
               </div>
 
               <h1 class="history-article-title">${art.title}</h1>
@@ -2001,8 +2001,8 @@
                 </blockquote>
 
                 <!-- Epilogue Reflection -->
-                <section id="art-epilogue-sec" style="margin-top: 36px; padding: 22px 26px; background: rgba(255,255,255,0.02); border-left: 3px solid #fca5a5; border-radius: 0 4px 4px 0;">
-                  <div style="font-family: var(--hist-font-sans); font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #fca5a5; margin-bottom: 8px;">
+                <section id="art-epilogue-sec" style="margin-top: 36px; padding: 22px 26px; background: rgba(255,255,255,0.02); border-left: 3px solid #C5A572; border-radius: 0 4px 4px 0;">
+                  <div style="font-family: var(--hist-font-sans); font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #C5A572; margin-bottom: 8px;">
                     REFLEKSI &amp; WASIAT KEBUDAYAAN
                   </div>
                   <p class="history-article-p" style="font-style: italic; color: #ece6da; margin: 0; line-height: 1.8;">
@@ -2156,14 +2156,14 @@
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 12px 0 8px;">
                 ${cat.cards.map((c, cIdx) => `
                   <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 8px 10px; border-radius: 4px; font-size: 11px; cursor: pointer; transition: background 0.2s ease;" onclick="window.LelanaOpenCard(${idx}, ${cIdx})">
-                    <span style="color: #fca5a5; font-weight: bold; margin-right: 4px;">${c.num}</span>
+                    <span style="color: #C5A572; font-weight: bold; margin-right: 4px;">${c.num}</span>
                     <span style="color: #f7f4ee;">${c.title}</span>
                   </div>
                 `).join('')}
               </div>
 
               <div style="display: flex; gap: 8px; margin-top: 10px;">
-                <button type="button" style="background: rgba(201,42,42,0.18); border: 1px solid rgba(201,42,42,0.4); color: #fca5a5; font-size: 11px; font-weight: 600; padding: 5px 14px; border-radius: 3px; cursor: pointer;" onclick="window.LelanaCategorySelect(${idx})">
+                <button type="button" style="background: rgba(78, 49, 29,0.18); border: 1px solid rgba(78, 49, 29,0.4); color: #C5A572; font-size: 11px; font-weight: 600; padding: 5px 14px; border-radius: 3px; cursor: pointer;" onclick="window.LelanaCategorySelect(${idx})">
                   Jelajahi Kategori ${cat.label} →
                 </button>
               </div>

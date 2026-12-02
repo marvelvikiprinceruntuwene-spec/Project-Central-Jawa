@@ -415,16 +415,14 @@
     // 2. Pure Garment Only (no legs, arms, neck, or headpiece on Meja Canting)
     drawGarmentWithMotif(baseCtx, state.activeGarment, state.activeMotif);
 
-    // Update UI text descriptions, headpiece label & active background readout
+    // Update UI text descriptions & headpiece label
     const m = MOTIFS[state.activeMotif] || MOTIFS.polos;
     const g = GARMENTS[state.activeGarment] || GARMENTS.kemeja;
-    const bg = BACKGROUNDS[state.activeBg] || BACKGROUNDS.joglo;
 
     if (els.motifName) els.motifName.textContent = `${g.name} : ${m.name}`;
-    if (els.motifDesc) els.motifDesc.textContent = `${g.desc} Dipadukan filosofi ${m.name}: ${m.philosophy}. Berlatar di ${bg.name} (${bg.location}).`;
-    if (els.motifBadge) els.motifBadge.textContent = `${g.tag} / ${m.tag} / ${bg.name}`;
-    if (els.inputMotif) els.inputMotif.value = `${g.name} (${m.name}) di ${bg.name}`;
-    if (els.activeBgLabel) els.activeBgLabel.textContent = bg.name;
+    if (els.motifDesc) els.motifDesc.textContent = `${g.desc} Dipadukan filosofi ${m.name}: ${m.philosophy}.`;
+    if (els.motifBadge) els.motifBadge.textContent = `${g.tag} / ${m.tag} / Meja Atelier Kriya`;
+    if (els.inputMotif) els.inputMotif.value = `${g.name} (${m.name})`;
 
     syncHeadpieceLabels();
   }
@@ -433,35 +431,34 @@
   const bgImagesCache = {};
 
   function preloadBackgroundImages() {
-    Object.keys(BACKGROUNDS).forEach(key => {
-      const bg = BACKGROUNDS[key];
-      if (bg.src) {
-        const img = new Image();
-        img.onload = () => {
-          bgImagesCache[key] = img;
-          if (state.activeBg === key) {
-            renderBaseBajuLayer();
-          }
-        };
-        img.src = bg.src;
-      }
-    });
+    // Meja Canting uses a clean dark Sogan studio workbench; tourist backgrounds live in Photobox.
   }
 
   /**
-   * Dispatcher for canvas background (Destination photo or woven Mori cloth)
+   * Clean Dark Sogan Studio Workbench background for Meja Canting & Corak
    */
   function drawCanvasBackground(c, w, h) {
-    const bgKey = state.activeBg || 'joglo';
-    const bgData = BACKGROUNDS[bgKey] || BACKGROUNDS.joglo;
-    const cachedImg = bgImagesCache[bgKey];
+    c.save();
+    c.fillStyle = '#140C07';
+    c.fillRect(0, 0, w, h);
 
-    if (!cachedImg || !cachedImg.complete || cachedImg.naturalWidth === 0) {
-      drawMoriBackground(c, w, h);
-      return;
-    }
+    // Soft warm studio spotlight centered behind the garment
+    const glow = c.createRadialGradient(w / 2, h * 0.48, 40, w / 2, h * 0.48, w * 0.55);
+    glow.addColorStop(0, 'rgba(78, 49, 29, 0.36)');
+    glow.addColorStop(1, 'rgba(14, 9, 6, 0)');
+    c.fillStyle = glow;
+    c.fillRect(0, 0, w, h);
 
-    drawDestinationBackground(c, cachedImg, bgData, w, h);
+    // Subtle atelier cutting-mat grid
+    c.fillStyle = 'rgba(197, 165, 114, 0.055)';
+    for (let x = 24; x < w; x += 36) c.fillRect(x, 0, 1, h);
+    for (let y = 24; y < h; y += 36) c.fillRect(0, y, w, 1);
+
+    // Subtle atelier label in bottom-left corner
+    c.fillStyle = 'rgba(197, 165, 114, 0.65)';
+    c.font = '600 10px "Plus Jakarta Sans", sans-serif';
+    c.fillText('MEJA ATELIER KRIYA • JAWA TENGAH', 32, h - 26);
+    c.restore();
   }
 
   /**
